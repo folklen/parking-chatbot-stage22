@@ -1,0 +1,17 @@
+CREATE TABLE parking_slots (
+    slot_id SERIAL PRIMARY KEY,
+    zone VARCHAR(20) NOT NULL,
+    is_available BOOLEAN NOT NULL DEFAULT TRUE,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE reservations (
+    reservation_id SERIAL PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    car_number VARCHAR(20) NOT NULL,
+    reservation_start TIMESTAMP NOT NULL,
+    reservation_end TIMESTAMP NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING_ADMIN_CONFIRMATION',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
